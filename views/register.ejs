@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>MediSync - Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- MENU INCLUDED INSIDE BODY (CORRECT PLACE) -->
+    <%- include("menu") %>
+
+        <div class="container d-flex align-items-center justify-content-center" style="min-height: 85vh;">
+            <div class="row w-100 justify-content-center">
+                <div class="col-md-7 col-lg-6">
+
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4 padding-top:50px">
+                            <h3 class="text-center mb-3">Patient Registration</h3>
+
+                            <!-- Message -->
+                            <p id="msg" class="text-center fw-semibold"></p>
+
+                            <form id="regForm" action="/register">
+
+                                <!-- Name + Gender -->
+                                <div class="row">
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" id="name" class="form-control" placeholder="Enter name"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Gender</label>
+                                        <select id="gender" class="form-select" required>
+                                            <option value="">Select gender</option>
+                                            <option value="MALE">Male</option>
+                                            <option value="FEMALE">Female</option>
+                                            <option value="OTHER">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- DOB + Mobile -->
+                                <div class="row">
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" id="dob" class="form-control" required>
+                                    </div>
+
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Mobile No</label>
+                                        <input type="tel" id="mobile" class="form-control" placeholder="10-digit mobile"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="mb-3">
+                                    <label class="form-label">Email ID</label>
+                                    <input type="email" id="email" class="form-control" placeholder="you@example.com"
+                                        required>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea id="address" class="form-control" rows="2" placeholder="Enter address"
+                                        required></textarea>
+                                </div>
+
+                                <!-- Password + Confirm Password -->
+                                <div class="row">
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" id="password" class="form-control"
+                                            placeholder="Create password" required>
+                                    </div>
+
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Confirm Password</label>
+                                        <input type="password" id="cpassword" class="form-control"
+                                            placeholder="Re-enter password" required>
+                                    </div>
+                                </div>
+
+                                <!-- Submit -->
+                                <div class="d-grid mb-3">
+                                    <button type="button" id="btn" class="btn btn-primary">Register</button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-muted small mt-3 mb-0">
+                        © 2025 MediSync Smart Clinic
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.getElementById("btn").onclick = () => {
+
+                let name = document.querySelector("#name").value.trim();
+                let gender = document.querySelector("#gender").value;
+                let dob = document.querySelector("#dob").value;
+                let mobile = document.querySelector("#mobile").value.trim();
+                let email = document.querySelector("#email").value.trim();
+                let address = document.querySelector("#address").value.trim();
+                let pass = document.querySelector("#password").value.trim();
+                let cpass = document.querySelector("#cpassword").value.trim();
+
+                let msgEl = document.getElementById("msg");
+                msgEl.classList.remove("text-danger", "text-success");
+
+                // REGEX
+                let nameRegex = /^[A-Za-z ]{2,}$/;
+                let mobileRegex = /^[6-9][0-9]{9}$/;
+                let emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+                let passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$*\-^]).{6,12}$/;
+
+                let msg = "";
+
+                if (!nameRegex.test(name)) {
+                    msg = "Invalid name";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (!gender) {
+                    msg = "Please select gender";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (!dob) {
+                    msg = "Please select date of birth";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (!mobileRegex.test(mobile)) {
+                    msg = "Invalid mobile number";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (!emailRegex.test(email)) {
+                    msg = "Invalid email ID";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (address.length < 5) {
+                    msg = "Address is too short";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (!passRegex.test(pass)) {
+                    msg = "Weak password (needs uppercase, lowercase, number, special character)";
+                    msgEl.classList.add("text-danger");
+                }
+                else if (pass !== cpass) {
+                    msg = "Passwords do not match";
+                    msgEl.classList.add("text-danger");
+                }
+                else {
+                    msg = "Registration Successful!";
+                    msgEl.classList.add("text-success");
+                }
+
+                msgEl.innerHTML = msg;
+            };
+        </script>
+
+</body>
+
+</html>
